@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VoiceForge">
+  <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css"><title>VoiceForge</title>
+</head>
+<body>
+<header><div class="brand"><div class="logo">V</div><div><b>VoiceForge</b><small>AI narration studio</small></div></div><span id="status" class="status">Ready</span></header>
+<nav><button class="tab active" data-tab="studio">Studio</button><button class="tab" data-tab="scripts">My Scripts</button><button class="tab" data-tab="recordings">Recordings</button><button class="tab" data-tab="settings">Settings</button></nav>
+<main>
+<section id="studio" class="page active">
+  <div class="section-head"><div><h1>Studio</h1><p>Create narration with ElevenLabs.</p></div><button id="newScript" class="ghost">＋ New</button></div>
+  <div class="button-row"><label style="flex:1;margin-top:0">Script title<input id="scriptTitle" placeholder="My narration"></label><button id="saveScript" class="ghost" style="align-self:end">Save script</button></div>
+  <label>Your script<textarea id="script" rows="11" placeholder="Paste or write your Tagalog or Cebuano script here..."></textarea></label>
+  <div class="stats"><span id="charCount">0 characters</span><span id="wordCount">0 words</span><span id="creditCount">≈ 0 credits</span></div>
+  <div class="panel">
+    <div class="section-head"><div><h2>Voice &amp; style</h2><p id="selectedVoice">No voice selected</p></div><button id="loadVoices" class="ghost">Load voices</button></div>
+    <label>Voice<select id="voice"><option value="">Load voices first</option></select></label>
+    <label>Model<select id="model">
+      <option value="eleven_v3">Eleven v3 — expressive; Tagalog/Cebuano</option>
+      <option value="eleven_multilingual_v2">Multilingual v2 — steady; Tagalog</option>
+      <option value="eleven_flash_v2_5">Flash v2.5 — faster, lower credit use; Tagalog</option>
+    </select></label>
+    <div class="range"><label for="stability">Stability <output id="stabilityOut">50%</output></label><input id="stability" type="range" min="0" max="100" value="50"></div>
+    <div class="range"><label for="style">Style exaggeration <output id="styleOut">0%</output></label><input id="style" type="range" min="0" max="100" value="0"></div>
+    <div class="range"><label for="speed">Speed <output id="speedOut">1.0×</output></label><input id="speed" type="range" min="70" max="120" value="100"></div>
+  </div>
+  <button id="generate" class="primary wide">Generate audio</button>
+  <p id="message" class="message">Add your API key in Settings, then load voices.</p>
+  <div id="currentAudio"></div>
+</section>
+<section id="scripts" class="page"><div class="section-head"><div><h1>My Scripts</h1><p>Saved on this iPhone.</p></div></div><div id="scriptList" class="items empty">No saved scripts yet.</div></section>
+<section id="recordings" class="page"><div class="section-head"><div><h1>Recordings</h1><p>Generated audio saved in this browser.</p></div></div><div id="recordingList" class="items empty">No recordings yet.</div></section>
+<section id="settings" class="page"><div class="section-head"><div><h1>Settings</h1><p>Connect your ElevenLabs account.</p></div></div>
+  <label>ElevenLabs API key<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key"></label>
+  <div class="button-row"><button id="saveKey" class="primary">Save key on this iPhone</button><button id="checkKey" class="ghost">Check credits</button></div>
+  <p id="keyMessage" class="message">Your key is stored in this browser's local storage. Do not use this on a shared device.</p>
+  <div class="panel"><h2>About VoiceForge</h2><p>VoiceForge is a browser-based companion built from the feature outline in your original iOS project. Audio generation requires internet and ElevenLabs credits. Keep this page open while generating.</p><p class="muted">The API key is sent over HTTPS through the included proxy Worker and is not saved by the Worker. Your browser stores the key locally on this device.</p></div>
+</section>
+</main>
+<footer>VoiceForge · Made for iPhone</footer>
+<script src="/app.js"></script>
+</body></html>
